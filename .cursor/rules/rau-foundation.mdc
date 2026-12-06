@@ -1,0 +1,20 @@
+---
+description: RAU monorepo foundation constraints for all agents
+globs:
+alwaysApply: true
+---
+
+# RAU foundation rules
+
+- This repo is the **RAU** monorepo: `apps/mobile` (Expo SDK 58), `apps/web` (stub), `packages/shared`.
+- Read `AGENTS.md` and `docs/ARCHITECTURE.md` before large changes.
+- Implement mobile work under `apps/mobile/` only. Do not scaffold Next.js in `apps/web` unless asked.
+- Shared platform-agnostic code goes in `packages/shared` (`@rau/shared`). No UI libraries there.
+- Mobile UI: HeroUI Native + Uniwind + `@expo/ui`. Web UI (later): HeroUI web — not HeroUI Native.
+- **No Supabase / database** install or wiring unless the user explicitly asks.
+- **No paid EAS cloud builds** without explicit user consent.
+- Do not invent product features.
+- Use `npx expo install` from `apps/mobile` for Expo-related dependencies.
+- Prefer npm workspaces; avoid adding Turborepo/Nx unless complexity requires it.
+- Keep TypeScript strict; run `npm run typecheck` and `npm run lint` from the repo root before finishing.
+- Official skills live under `.agents/skills/`.

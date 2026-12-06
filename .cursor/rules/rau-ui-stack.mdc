@@ -1,0 +1,14 @@
+---
+description: HeroUI Native and Expo UI usage conventions (mobile)
+globs: apps/mobile/src/**/*.{tsx,ts}
+alwaysApply: false
+---
+
+# UI stack conventions (mobile)
+
+- Import HeroUI from `heroui-native` or granular paths (`heroui-native/button`).
+- Root providers live in `apps/mobile/src/app/_layout.tsx`.
+- Import universal Expo UI from `@expo/ui` and wrap trees in `Host`.
+- Confirm `@expo/ui` props from installed `.d.ts` files.
+- Fetch HeroUI Native docs (or `.agents/skills/heroui-native/scripts/get_component_docs.mjs`) before inventing APIs.
+- Import shared constants/types from `@rau/shared`, not by relative path into `packages/`.
