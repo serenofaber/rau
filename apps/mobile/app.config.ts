@@ -27,6 +27,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     },
     package: 'com.rau.app',
     predictiveBackGestureEnabled: false,
+    softwareKeyboardLayoutMode: 'resize',
   },
   web: {
     favicon: './assets/favicon.png',

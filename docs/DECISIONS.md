@@ -34,9 +34,9 @@ Architectural decisions and rationale. Keep entries short; link out for long how
 
 ## ADR-006 — Supabase deferred
 
-**Decision:** No Supabase JS client, env, or schema in the foundation.
+**Decision:** No Supabase JS client, env, or schema yet.
 
-**Why:** Explicit foundation-only scope. `apps/mobile/src/services/` and future shared clients remain reserved.
+**Why:** Explicit scope. `apps/mobile/src/services/` and future shared clients remain reserved.
 
 ## ADR-007 — Web stub only
 
@@ -61,3 +61,21 @@ Architectural decisions and rationale. Keep entries short; link out for long how
 **Decision:** Maintain four living docs — `PROJECT.md`, `ARCHITECTURE.md`, `DECISIONS.md`, `STATUS.md` — without duplicating content across them. Phone runbook stays in `DEVICE_TESTING.md`.
 
 **Why:** Clear ownership of product vs architecture vs decisions vs status for humans and agents (`AGENTS.md` requires updates).
+
+## ADR-011 — Expo Router Native Tabs for prototype chrome
+
+**Decision:** Use experimental `expo-router/native-tabs` with SF Symbols + Material Symbols for the four Russian-labelled tabs.
+
+**Why:** Platform-standard bottom tabs and icons without a custom tab bar or extra icon library. Matches the “experimental” navigation ask.
+
+## ADR-012 — Dialog / detail screens instead of BottomSheet
+
+**Decision:** Use HeroUI Dialog and stack detail routes for overlays. Do not add `@lodev09/react-native-true-sheet` for this prototype.
+
+**Why:** BottomSheet’s TrueSheet peer is optional and would expand native surface area; Dialog + Stack keep Expo Go simple.
+
+## ADR-013 — Local RU mocks separated from UI
+
+**Decision:** Place prototype data under `apps/mobile/src/data/mocks/` with thin screen imports; local React state/context for theme, notifications toggle, name edit, and reactions.
+
+**Why:** Keeps UI readable without premature repositories/services while proving interactivity without a backend.

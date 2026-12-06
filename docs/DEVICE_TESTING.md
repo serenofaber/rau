@@ -2,9 +2,9 @@
 
 Operational runbook for opening **`apps/mobile`** on a physical device from the cloud or a laptop. Status snapshot: `STATUS.md`. Capability matrix: `ARCHITECTURE.md`.
 
-## Prefer Expo Go (foundation)
+## Prefer Expo Go
 
-Stack Lab uses HeroUI Native + universal `@expo/ui` → **Expo Go** is enough. Mobile scripts force `--go` so QR codes do not target a missing Dev Client.
+Prototype tabs + HeroUI Native (and Stack Lab’s universal `@expo/ui`) run in **Expo Go**. Mobile scripts force `--go` so QR codes do not target a missing Dev Client.
 
 ## From this cloud VM (user has no local Node)
 
@@ -17,7 +17,7 @@ npm run mobile:tunnel
 
 2. Scan the printed QR with the phone camera (iOS) or Expo Go (Android), **or** open the printed `exp://…` / Expo deep link.
 
-3. You should see **Stack Lab** (HeroUI buttons + Expo UI switch).
+3. You should see the prototype tab bar (**Главная**, **Расписание**, **Сообщество**, **Профиль**).
 
 ### Tunnel notes
 
