@@ -8,7 +8,7 @@
 
 export const APP_NAME = 'RAU' as const;
 
-export const APP_TAGLINE = 'University mobile foundation' as const;
+export const APP_TAGLINE = 'University mobile prototype' as const;
 
 /**
  * Reserved for future shared domain types (user, schedule, campus, …).

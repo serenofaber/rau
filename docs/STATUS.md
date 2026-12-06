@@ -1,6 +1,6 @@
 # RAU — project status
 
-Snapshot of what exists **now**. Update whenever foundation state changes.
+Snapshot of what exists **now**. Update whenever project state changes.
 
 - Product intent → `PROJECT.md`
 - How it works → `ARCHITECTURE.md`
@@ -9,61 +9,46 @@ Snapshot of what exists **now**. Update whenever foundation state changes.
 
 ## Current phase
 
-**Technical foundation (mobile) — accepted and on `main`.** No product features started.
+**Interactive UI prototype (mobile)** on branch `feat/interactive-ui-prototype` — local mocks, four tabs, light/dark. Not merged to `main` yet.
 
 ## Done
 
 - npm workspaces: `apps/mobile`, `apps/web` stub, `packages/shared`
-- Expo SDK 58 + Expo Router + HeroUI Native + Uniwind + `@expo/ui`
-- Stack Lab verification screen
+- Expo SDK 58 + Expo Router + HeroUI Native 1.1.1 + Uniwind + `@expo/ui`
+- Stack Lab verification screen (file retained under `screens/stack-lab`)
 - Strict TypeScript, ESLint, Prettier; agent skills + Cursor rules
 - `expo-dev-client` + `eas.json` prepared (no paid builds)
 - Mobile scripts force `--go`; cloud tunnel via Cloudflare (`expo-cloudflared`)
-- Expo UI Switch fixed for Android Host pattern
-- **Physical Android (Expo Go + cloud tunnel):** HeroUI primary button, Expo UI Switch, and other interactive Stack Lab controls verified OK by user
+- **Physical Android (foundation):** accepted on `main`
+- Interactive prototype: Native Tabs (Главная / Расписание / Сообщество / Профиль), RU mocks, Dialogs, detail routes, theme system/light/dark, local reactions & profile edit
 
 ## Device testing
 
 | Platform | Status |
 | --- | --- |
-| Android (physical, Expo Go) | **Passed** — foundation accepted |
-| iOS (physical) | **Not yet** — verify later on a device |
-
-## Stack Lab control intent
-
-| Control | Action |
-| --- | --- |
-| Primary HeroUI Button | Increments press counter (interactive) |
-| Secondary HeroUI Button | **No action** — visual variant only |
-| Chips | Non-interactive labels |
-| Expo UI Switch | Toggles React `nativeToggle` (interactive) |
-
-## Expo UI Switch bug (resolved)
-
-**Symptom:** On Android, Switch thumb did not move; React state stayed `off`.
-
-**Root cause:** Labeled universal Switch on Android clears Compose `onCheckedChange` and relies on Row `toggleable`; incorrect Host `matchContents` / nesting prevented `onValueChange`.
-
-**Fix:** Official RN ScrollView + `Host matchContents` + unlabeled `Switch` pattern.
+| Android (physical, Expo Go) | Foundation **passed**; prototype retest via cloud tunnel QR (agent did not claim physical verification of this phase) |
+| iOS (physical) | **Not yet** |
 
 ## Not done / deferred
 
 - iOS physical verification
-- Product features / design system
+- Backend / Supabase / auth / API
+- HeroUI BottomSheet + TrueSheet peer
 - Next.js web scaffold
-- Supabase / database
 - Paid EAS Development Builds (needs consent)
+- RAU Pro
 
 ## Last verification
 
 | Check | Result |
 | --- | --- |
-| `npm run typecheck` | pass (pre-merge) |
-| `npm run lint` | pass (pre-merge) |
-| `npm run doctor` | pass (pre-merge) |
-| Physical Android | pass (user accepted) |
+| `npm run typecheck` | pass (prototype) |
+| `npm run lint` | pass (prototype) |
+| `npm run doctor` | pass 20/20 (prototype) |
+| Physical Android (prototype) | pending user retest |
 | Physical iOS | pending |
 
 ## PR
 
-- https://github.com/serenofaber/rau/pull/1 — merged into `main` after acceptance
+- Foundation: https://github.com/serenofaber/rau/pull/1 — merged
+- Prototype: open from `feat/interactive-ui-prototype` (do not merge until accepted)
