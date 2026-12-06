@@ -18,7 +18,25 @@ Snapshot of what exists **now**. Update whenever foundation state changes.
 - Stack Lab verification screen
 - Strict TypeScript, ESLint, Prettier; agent skills + Cursor rules
 - `expo-dev-client` + `eas.json` prepared (no paid builds)
-- Mobile scripts force `--go`; cloud tunnel via Cloudflare (`@expo/ngrok` → `expo-cloudflared`)
+- Mobile scripts force `--go`; cloud tunnel via Cloudflare (`expo-cloudflared`)
+- **Fixed Expo UI Switch on Android** (see below)
+
+## Stack Lab control intent
+
+| Control | Action |
+| --- | --- |
+| Primary HeroUI Button | Increments press counter (interactive) |
+| Secondary HeroUI Button | **No action** — visual variant only |
+| Chips | Non-interactive labels |
+| Expo UI Switch | Toggles React `nativeToggle` (interactive) |
+
+## Expo UI Switch bug (Android / Expo Go)
+
+**Symptom:** Switch thumb did not move; React state stayed `off`.
+
+**Root cause:** Universal Switch on Android, when given a `label`, clears Compose `onCheckedChange` and relies on a Row `toggleable` modifier. Our Host used boolean `matchContents` (both axes) + nested `Column`/`Text` without the labeled-switch Host sizing from the docs (`matchContents={{ vertical: true }}` + `width: '100%'`), so touch/toggle never reached `onValueChange`.
+
+**Fix:** Follow the official Host + basic Switch pattern inside RN ScrollView — RN label beside `<Host matchContents><Switch value onValueChange /></Host>` (unlabeled Switch so Android wires `onCheckedChange` directly). Still the same `@expo/ui` Switch component.
 
 ## Not done / deferred
 
@@ -26,33 +44,15 @@ Snapshot of what exists **now**. Update whenever foundation state changes.
 - Next.js web scaffold
 - Supabase / database
 - Paid EAS Development Builds (needs consent)
-- Expo account login (only needed for Expo’s *signed* tunnel provider; Cloudflare path works without it)
-
-## Audit notes (latest)
-
-- Removed unused direct deps: `@typescript-eslint/*`, unused `expo-system-ui`, duplicate mobile Prettier config/dep
-- Kept `react-dom` / `react-native-web` (Expo Router / `@expo/ui` peers)
-- Kept `expo-dev-client` for future Dev Client; launch forced to Expo Go with `--go`
-- Version alignment: Expo 58.1.x, `@expo/ui` ~58.1.0, HeroUI Native 1.1.x, Uniwind 1.14.x — compatible per current docs
-- SDK 58 docs mark `@expo/ui` universal + SwiftUI + Jetpack Compose as **Included in Expo Go**
 
 ## Last verification
 
 | Check | Result |
 | --- | --- |
-| `npm run typecheck` | pass |
-| `npm run lint` | pass |
-| `npm run doctor` | 20/20 pass |
-| Cloud tunnel | Cloudflare Quick Tunnel up (`*.trycloudflare.com`) |
-| QR / deep link | Generated under project media store |
-
-## Live cloud session (ephemeral)
-
-While the agent Metro process is running:
-
-- Tunnel: `https://vocals-anti-dozens-soldiers.trycloudflare.com`
-- Expo Go deep link: `exps://vocals-anti-dozens-soldiers.trycloudflare.com`
-- QR: see coordinator media path in the latest agent report (URL changes each tunnel restart)
+| `npm run typecheck` | pass (after Switch fix) |
+| `npm run lint` | pass (after Switch fix) |
+| Physical Android (user) | HeroUI primary OK; Switch was broken — fix pushed for retest |
+| Cloud tunnel / QR | Restarted after Switch fix (see agent report for current URL) |
 
 ## PR
 

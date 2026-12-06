@@ -1,4 +1,4 @@
-import { Host, Switch as ExpoSwitch, Text as ExpoText, Column } from '@expo/ui';
+import { Host, Switch as ExpoSwitch } from '@expo/ui';
 import { Button, Card, Chip } from 'heroui-native';
 import { useState } from 'react';
 import { Platform, ScrollView, Text, View } from 'react-native';
@@ -11,6 +11,12 @@ import { getPlatformKind } from '@/utils/platform';
 /**
  * Minimal stack verification screen — not a product feature.
  * Confirms HeroUI Native + Expo UI mount together in this Expo Router app.
+ *
+ * Control intent on this screen:
+ * - Primary HeroUI Button: increments pressCount (interactive test).
+ * - Secondary HeroUI Button: no onPress — visual variant only.
+ * - Chips: non-interactive labels.
+ * - Expo UI Switch: toggles nativeToggle (interactive test).
  */
 export function StackLabScreen() {
   const insets = useSafeAreaInsets();
@@ -48,7 +54,8 @@ export function StackLabScreen() {
         <Card.Body className="gap-2">
           <Text className="text-lg font-semibold text-foreground">HeroUI Native</Text>
           <Text className="text-sm text-muted">
-            Cross-platform UI primitives via Uniwind. Press to verify gesture + press feedback.
+            Cross-platform UI primitives via Uniwind. Primary button increments a counter; secondary
+            is visual-only (no action).
           </Text>
           <Button
             variant="primary"
@@ -59,7 +66,7 @@ export function StackLabScreen() {
             <Button.Label>Pressed {pressCount} times</Button.Label>
           </Button>
           <Button variant="secondary">
-            <Button.Label>Secondary action</Button.Label>
+            <Button.Label>Secondary (no action)</Button.Label>
           </Button>
         </Card.Body>
       </Card>
@@ -68,22 +75,23 @@ export function StackLabScreen() {
         <Card.Body className="gap-3">
           <Text className="text-lg font-semibold text-foreground">Expo UI (universal)</Text>
           <Text className="text-sm text-muted">
-            Native SwiftUI / Jetpack Compose controls through `@expo/ui`. Universal components work
-            in Expo Go on SDK 56+. Platform: {platform} ({Platform.OS}).
+            Native controls via `@expo/ui`. Platform: {platform} ({Platform.OS}). Host follows the
+            documented RN ScrollView pattern (matchContents + unlabeled Switch).
           </Text>
-          <Host matchContents style={{ minHeight: 72 }}>
-            <Column spacing={12}>
-              <ExpoText>Native switch via Expo UI</ExpoText>
-              <ExpoSwitch
-                value={nativeToggle}
-                onValueChange={setNativeToggle}
-                label={nativeToggle ? 'On' : 'Off'}
-              />
-            </Column>
-          </Host>
-          <Text className="text-sm text-muted">
-            Toggle state (React): {nativeToggle ? 'on' : 'off'}
-          </Text>
+          {/*
+            Official Host docs: inside RN ScrollView/View, wrap Switch in its own Host.
+            Basic Switch example: Host matchContents + Switch value/onValueChange (no label).
+            Android labeled Switch disables Compose onCheckedChange and relies on Row toggleable,
+            which needs matchContents={{ vertical: true }} + width 100% — we use the basic pattern.
+          */}
+          <View className="flex-row items-center justify-between gap-3 py-1">
+            <Text className="flex-1 text-sm text-foreground">
+              Native switch ({nativeToggle ? 'on' : 'off'})
+            </Text>
+            <Host matchContents>
+              <ExpoSwitch value={nativeToggle} onValueChange={setNativeToggle} />
+            </Host>
+          </View>
         </Card.Body>
       </Card>
 
