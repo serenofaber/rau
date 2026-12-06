@@ -1,0 +1,9 @@
+{
+  "name": "@rau/web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "RAU web app placeholder (Next.js + HeroUI — not scaffolded yet)",
+  "scripts": {
+    "typecheck": "node -e \"console.log('@rau/web: stub — no typecheck yet')\""
+  }
+}

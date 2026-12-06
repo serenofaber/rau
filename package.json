@@ -1,0 +1,32 @@
+{
+  "name": "rau",
+  "private": true,
+  "version": "0.1.0",
+  "description": "RAU university super-app monorepo (mobile now; web later)",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "mobile": "npm run start --workspace=@rau/mobile",
+    "mobile:tunnel": "npm run start:tunnel --workspace=@rau/mobile",
+    "mobile:typecheck": "npm run typecheck --workspace=@rau/mobile",
+    "mobile:lint": "npm run lint --workspace=@rau/mobile",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "doctor": "npm run doctor --workspace=@rau/mobile"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.2",
+    "typescript": "~6.0.3"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "overrides": {
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  }
+}
