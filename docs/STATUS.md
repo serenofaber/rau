@@ -51,4 +51,4 @@ Snapshot of what exists **now**. Update whenever project state changes.
 ## PR
 
 - Foundation: https://github.com/serenofaber/rau/pull/1 — merged
-- Prototype: open from `feat/interactive-ui-prototype` (do not merge until accepted)
+- Prototype: https://github.com/serenofaber/rau/pull/2 — open on `feat/interactive-ui-prototype` (do not merge until accepted)
