@@ -52,7 +52,7 @@ Snapshot of what exists **now**. Update whenever foundation state changes.
 | `npm run typecheck` | pass (after Switch fix) |
 | `npm run lint` | pass (after Switch fix) |
 | Physical Android (user) | HeroUI primary OK; Switch was broken — fix pushed for retest |
-| Cloud tunnel / QR | Restarted after Switch fix (see agent report for current URL) |
+| Cloud tunnel / QR | Live for retest — see agent report for current `exps://` + QR path |
 
 ## PR
 
