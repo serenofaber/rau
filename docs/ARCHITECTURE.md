@@ -23,7 +23,7 @@ Official basis: [Expo monorepos](https://docs.expo.dev/guides/monorepos/).
 | --- | --- |
 | Framework | Expo SDK **58** (React Native 0.88, React 19.3) |
 | Language | TypeScript strict |
-| Routing | Expo Router (`src/app/` routes only) + **Native Tabs** (`expo-router/native-tabs`) |
+| Routing | Expo Router (`src/app/` routes only) + **Native Tabs** (`expo-router/native-tabs`; Android `md` icons need `expo-symbols`) |
 | Cross-platform UI | HeroUI Native **1.1.1** + Uniwind (Tailwind CSS v4) |
 | Native OS controls | `@expo/ui` (prefer **universal** imports; used in Stack Lab) |
 | Dev readiness | `expo-dev-client` installed; EAS profiles in `eas.json` (unused until consented) |

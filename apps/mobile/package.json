@@ -25,6 +25,7 @@
     "expo-linking": "~58.0.17",
     "expo-router": "~58.0.34",
     "expo-status-bar": "~58.0.5",
+    "expo-symbols": "~58.0.5",
     "heroui-native": "^1.1.1",
     "react": "19.3.0",
     "react-dom": "19.3.0",

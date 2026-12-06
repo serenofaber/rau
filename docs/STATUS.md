@@ -21,6 +21,7 @@ Snapshot of what exists **now**. Update whenever project state changes.
 - Mobile scripts force `--go`; cloud tunnel via Cloudflare (`expo-cloudflared`)
 - **Physical Android (foundation):** accepted on `main`
 - Interactive prototype: Native Tabs (Главная / Расписание / Сообщество / Профиль), RU mocks, Dialogs, detail routes, theme system/light/dark, local reactions & profile edit
+- `expo-symbols` installed so NativeTabs `md` icons resolve on Android Expo Go
 
 ## Device testing
 
