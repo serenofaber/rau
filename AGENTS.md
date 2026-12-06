@@ -61,7 +61,7 @@ See `docs/ARCHITECTURE.md` and `docs/DEVICE_TESTING.md`.
 ```bash
 npm install                 # install all workspaces
 npm run mobile              # Expo Dev Server (apps/mobile)
-npm run mobile:tunnel       # Tunnel for cloud → phone
+npm run mobile:tunnel       # Expo Go + tunnel (cloud → phone)
 npm run typecheck           # all workspaces with typecheck
 npm run lint                # all workspaces with lint
 npm run format              # Prettier (root)
@@ -118,11 +118,22 @@ apps/mobile/src/
 - Do not merge unless the user asks.
 - Never update git `user.name` / `user.email`.
 
-## Durable docs
+## Durable docs (keep current)
 
-| Doc | Purpose |
+Maintain these four without duplicating content across them:
+
+| Doc | Owns |
 | --- | --- |
-| `docs/ARCHITECTURE.md` | Monorepo, stack, ADRs |
-| `docs/DEVICE_TESTING.md` | Phone testing |
+| `docs/PROJECT.md` | Product concept & principles |
+| `docs/ARCHITECTURE.md` | Technical structure, stack, Expo Go matrix |
+| `docs/DECISIONS.md` | ADRs / rationale |
+| `docs/STATUS.md` | Current phase, done/deferred, last verification |
+
+Also keep `docs/DEVICE_TESTING.md` as the **phone runbook** (linked from STATUS; do not copy its steps into other docs).
+
+**Rule:** Any change that alters product intent, architecture, decisions, or project state must update the matching doc(s) in the same PR/commit set.
+
+| Other | Purpose |
+| --- | --- |
 | `.cursor/rules/*.mdc` | Cursor project rules |
 | `.agents/skills/` | Vendor skills |

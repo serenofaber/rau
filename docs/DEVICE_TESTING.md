@@ -1,83 +1,38 @@
 # Device testing (phone)
 
-How to open **RAU mobile** (`apps/mobile`) on a physical iPhone or Android device from this cloud environment.
+Operational runbook for opening **`apps/mobile`** on a physical device from the cloud or a laptop. Status snapshot: `STATUS.md`. Capability matrix: `ARCHITECTURE.md`.
 
-## What works today
+## Prefer Expo Go (foundation)
 
-| Path | Status | Notes |
-| --- | --- | --- |
-| **Expo Go** + Metro | Preferred for foundation | HeroUI Native + **universal** `@expo/ui` on modern SDKs (56+). |
-| **Development Build** (`expo-dev-client`) | Configured, not built | Profiles in `apps/mobile/eas.json`. **Do not** run paid EAS builds without consent. |
-| **EAS Build (cloud)** | Deferred | Trigger only with user approval. |
-| **Local native build** | Needs Mac (iOS) / Android SDK | `npx expo run:ios` / `run:android` from `apps/mobile`. |
+Stack Lab uses HeroUI Native + universal `@expo/ui` → **Expo Go** is enough. Mobile scripts force `--go` so QR codes do not target a missing Dev Client.
 
-## Prerequisites (your phone)
+## From this cloud VM (user has no local Node)
 
-1. Install **Expo Go** (App Store / Play Store).
-2. Reachability:
-   - Same LAN → `npm run mobile`
-   - Cloud agent / different network → `npm run mobile:tunnel`
-
-## Steps from this cloud VM
-
-From the **repo root**:
+1. An agent (or you in a cloud terminal) runs from the **repo root**:
 
 ```bash
 npm install
 npm run mobile:tunnel
 ```
 
-Or:
+2. Scan the printed QR with the phone camera (iOS) or Expo Go (Android), **or** open the printed `exp://…` / Expo deep link.
 
-```bash
-cd apps/mobile
-npx expo start --tunnel
-```
+3. You should see **Stack Lab** (HeroUI buttons + Expo UI switch).
 
-1. Wait for the Metro QR code / URL.
-2. On the phone:
-   - **iOS:** Camera → scan QR → open in Expo Go.
-   - **Android:** Expo Go → Scan QR code.
-3. You should see the **Stack Lab** screen (HeroUI + Expo UI + shared package name).
+### Tunnel notes
 
-### Tunnel tips
+- Default Expo tunnel provider may require `npx expo login`.
+- This repo installs `@expo/ngrok` as **`expo-cloudflared`** (Cloudflare Quick Tunnel) so `--tunnel` works **without** an Expo/ngrok account — free, ephemeral `*.trycloudflare.com` URL.
+- LAN mode (`npm run mobile`) will not reach a phone from a cloud VM.
 
-- First tunnel run may install `@expo/ngrok` tooling.
-- If the bundle fails, match Expo Go SDK to the project and retry with `--clear`.
+### If the tunnel fails
 
-### LAN tips
+| Failure | Reason | Cheapest fix |
+| --- | --- | --- |
+| “not logged in” / signed tunnel URL | Expo account tunnel without login | Use Cloudflare-backed `@expo/ngrok` alias (already configured) or `npx expo login` |
+| Interactive install prompt for `@expo/ngrok` | Package missing in non-interactive CI | Ensure the alias dependency is installed (`npm install`) |
+| Expo Go SDK mismatch | Phone Expo Go ≠ project SDK 58 | Update Expo Go from the store, or approve a Development Build |
 
-- Cloud VMs usually **cannot** reach your phone over LAN — use tunnel.
+## Development Build (later)
 
-## When you outgrow Expo Go
-
-Use a **Development Build** when adding native modules not in Expo Go.
-
-Already configured under `apps/mobile`:
-
-- `expo-dev-client`
-- Config plugin in `app.config.ts`
-- `eas.json` → `build.development.developmentClient: true`
-
-**Consent required before:**
-
-```bash
-# DO NOT RUN unless the user explicitly approves paid EAS usage
-cd apps/mobile
-npx eas-cli@latest build --profile development --platform ios
-npx eas-cli@latest build --profile development --platform android
-```
-
-## Verification checklist
-
-- [ ] `npm run typecheck` passes (root)
-- [ ] `npm run lint` passes (root / mobile)
-- [ ] `npm run mobile` (or tunnel) serves the bundle
-- [ ] Phone shows Stack Lab; HeroUI press works; Expo UI switch toggles
-
-## References
-
-- Expo monorepos: https://docs.expo.dev/guides/monorepos/
-- Expo Go vs development builds: https://docs.expo.dev/develop/development-builds/introduction/
-- Expo UI: https://docs.expo.dev/versions/latest/sdk/ui/
-- HeroUI Native: https://heroui.com/docs/native/getting-started/quick-start
+Needed when adding native modules outside Expo Go. Config is ready (`expo-dev-client`, `eas.json`). **Do not** run paid `eas build` without explicit consent. Free path: local `npx expo run:android` / `run:ios` on a machine with native toolchains.
